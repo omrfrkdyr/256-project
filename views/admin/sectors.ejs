@@ -1,0 +1,20 @@
+<%- include("../partials/header") %>
+
+<form action="/admin/sectors/add" method="post" class="d-flex gap-2 mb-3 col-md-8">
+  <input class="form-control" type="text" name="name" placeholder="New sector" maxlength="100" required>
+  <button class="btn btn-primary">Add</button>
+</form>
+
+<% sectors.forEach((sector) => { %>
+  <div class="d-flex gap-2 mb-2 col-md-8">
+    <form action="/admin/sectors/edit/<%= sector.id %>" method="post" class="d-flex gap-2 flex-grow-1">
+      <input class="form-control" type="text" name="name" value="<%= sector.name %>" maxlength="100" required>
+      <button class="btn btn-secondary">Update</button>
+    </form>
+    <form action="/admin/sectors/delete/<%= sector.id %>" method="post" onsubmit="return confirm('Delete?')">
+      <button class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+<% }) %>
+
+<%- include("../partials/footer") %>

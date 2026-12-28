@@ -1,0 +1,61 @@
+<%- include("../partials/header") %>
+
+<form action="/admin/matching/deadline" method="post" class="mb-3">
+  Application deadline:
+  <input type="date" name="deadline" value="<%= settings.deadline %>" required>
+  <button class="btn btn-sm btn-secondary">Save</button>
+</form>
+
+<div class="d-flex gap-2 mb-4">
+  <form action="/admin/matching/run" method="post" onsubmit="return confirm('Old matches will be deleted. Continue?')">
+    <button class="btn btn-primary">Run Matching</button>
+  </form>
+  <% if (!settings.finalized) { %>
+    <form action="/admin/matching/finalize" method="post">
+      <button class="btn btn-success">Finalize</button>
+    </form>
+  <% } else { %>
+    <b class="align-self-center">Finalized</b>
+  <% } %>
+</div>
+
+<% if (!settings.finalized) { %>
+  <form action="/admin/matching/add" method="post" class="mb-4">
+    Add match:
+    <select name="studentId">
+      <% students.filter((student) => student.score !== null).forEach((student) => { %>
+        <option value="<%= student.userId %>"><%= student.name %> <%= student.surname %> (<%= student.score %>)</option>
+      <% }) %>
+    </select>
+    <select name="companyId">
+      <% companies.forEach((company) => { %>
+        <option value="<%= company.userId %>"><%= company.name %></option>
+      <% }) %>
+    </select>
+    <button class="btn btn-sm btn-primary">Add</button>
+  </form>
+<% } %>
+
+<% companies.forEach((company) => { %>
+  <h2 class="h5"><%= company.name %> (<%= company.students.length %> / <%= company.quota %>)</h2>
+  <table class="table">
+    <% company.students.forEach((student) => { %>
+      <tr>
+        <td><%= student.name %> <%= student.surname %></td>
+        <td><%= student.departmentName %></td>
+        <td>Score: <%= student.score %></td>
+        <td>
+          <% if (!settings.finalized) { %>
+            <form action="/admin/matching/remove" method="post">
+              <input type="hidden" name="studentId" value="<%= student.userId %>">
+              <input type="hidden" name="companyId" value="<%= company.userId %>">
+              <button class="btn btn-sm btn-danger">Remove</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+<% }) %>
+
+<%- include("../partials/footer") %>

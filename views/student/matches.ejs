@@ -1,0 +1,22 @@
+<%- include("../partials/header") %>
+
+<% if (!finalized) { %>
+  <p>The results are not announced yet.</p>
+<% } else if (companies.length === 0) { %>
+  <p>You were not matched with a company.</p>
+<% } else { %>
+  <table class="table">
+    <tr><th>Company</th><th>Description</th><th>Representative</th><th>Email</th><th>Language</th></tr>
+    <% companies.forEach((company) => { %>
+      <tr>
+        <td><%= company.name %></td>
+        <td><%= company.description %></td>
+        <td><%= company.representative %></td>
+        <td><%= company.email %></td>
+        <td><%= company.language %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<%- include("../partials/footer") %>

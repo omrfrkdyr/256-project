@@ -1,0 +1,35 @@
+<%- include("../partials/header") %>
+
+<p>
+  Total students: <b><%= totals.students %></b><br>
+  Total companies: <b><%= totals.companies %></b><br>
+  Matched students: <b><%= totals.matchedStudents %></b>
+</p>
+
+<table class="table">
+  <tr><th>Company</th><th>Quota</th><th>Matched</th><th>Remaining</th></tr>
+  <% quotas.forEach((company) => { %>
+    <tr>
+      <td><%= company.name %></td>
+      <td><%= company.quota %></td>
+      <td><%= company.matched %></td>
+      <td><%= company.quota - company.matched %></td>
+    </tr>
+  <% }) %>
+</table>
+
+<table class="table">
+  <tr><th>Department</th><th>Students</th></tr>
+  <% departments.forEach((department) => { %>
+    <tr><td><%= department.name %></td><td><%= department.students %></td></tr>
+  <% }) %>
+</table>
+
+<table class="table">
+  <tr><th>Sector</th><th>Students</th><th>Companies</th></tr>
+  <% sectors.forEach((sector) => { %>
+    <tr><td><%= sector.name %></td><td><%= sector.students %></td><td><%= sector.companies %></td></tr>
+  <% }) %>
+</table>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,23 @@
+<%- include("../partials/header") %>
+
+<a class="btn btn-primary mb-3" href="/register/company">Add Company</a>
+
+<table class="table">
+  <tr><th>Company</th><th>Representative</th><th>Email</th><th>Quota</th><th></th></tr>
+  <% companies.forEach((company) => { %>
+    <tr>
+      <td><%= company.name %></td>
+      <td><%= company.representative %></td>
+      <td><%= company.email %></td>
+      <td><%= company.quota %></td>
+      <td class="d-flex gap-2">
+        <a class="btn btn-sm btn-secondary" href="/admin/companies/edit/<%= company.userId %>">Edit</a>
+        <form action="/admin/companies/delete/<%= company.userId %>" method="post" onsubmit="return confirm('Delete?')">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include("../partials/footer") %>

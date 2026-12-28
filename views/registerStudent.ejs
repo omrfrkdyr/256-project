@@ -1,0 +1,31 @@
+<%- include("partials/header") %>
+<%- include("partials/errors") %>
+
+<form action="/register/student" method="post" class="col-md-5">
+  <label>Student ID</label>
+  <input class="form-control mb-3" type="text" name="studentNo" value="<%= values.studentNo %>" required>
+
+  <label>Name</label>
+  <input class="form-control mb-3" type="text" name="name" value="<%= values.name %>" maxlength="100" required>
+
+  <label>Surname</label>
+  <input class="form-control mb-3" type="text" name="surname" value="<%= values.surname %>" maxlength="100" required>
+
+  <label>Bilkent email</label>
+  <input class="form-control mb-3" type="email" name="email" value="<%= values.email %>" maxlength="100" required>
+
+  <label>Department</label>
+  <select class="form-select mb-3" name="departmentId" required>
+    <option value="">Select</option>
+    <% departments.forEach((department) => { %>
+      <option value="<%= department.id %>" <%= department.id === Number(values.departmentId) ? "selected" : "" %>><%= department.name %></option>
+    <% }) %>
+  </select>
+
+  <label>Password</label>
+  <input class="form-control mb-3" type="password" name="password" required>
+
+  <button class="btn btn-primary">Register</button>
+</form>
+
+<%- include("partials/footer") %>

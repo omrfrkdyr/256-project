@@ -1,0 +1,27 @@
+<%- include("../partials/header") %>
+
+<table class="table">
+  <tr><th>ID</th><th>Name</th><th>Department</th><th>CGPA</th><th>Language</th><th>CV</th><th>Score</th></tr>
+  <% students.forEach((student) => { %>
+    <tr>
+      <td><%= student.studentNo %></td>
+      <td><%= student.name %> <%= student.surname %></td>
+      <td><%= student.departmentName %></td>
+      <td><%= student.cgpa %></td>
+      <td><%= student.language %></td>
+      <% if (student.cvFile && student.cgpa) { %>
+        <td><a href="/admin/students/cv/<%= student.userId %>">Download</a></td>
+        <td>
+          <form action="/admin/students/score/<%= student.userId %>" method="post" class="d-flex gap-2">
+            <input type="number" name="score" min="0" max="100" value="<%= student.score %>" required>
+            <button class="btn btn-sm btn-primary">Save</button>
+          </form>
+        </td>
+      <% } else { %>
+        <td colspan="2">Application is not complete</td>
+      <% } %>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include("../partials/footer") %>

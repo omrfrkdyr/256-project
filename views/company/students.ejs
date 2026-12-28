@@ -1,0 +1,22 @@
+<%- include("../partials/header") %>
+
+<% if (!finalized) { %>
+  <p>The results are not announced yet.</p>
+<% } else if (students.length === 0) { %>
+  <p>No students were matched with your company.</p>
+<% } else { %>
+  <table class="table">
+    <tr><th>Name</th><th>Email</th><th>Department</th><th>CGPA</th><th>CV</th></tr>
+    <% students.forEach((student) => { %>
+      <tr>
+        <td><%= student.name %> <%= student.surname %></td>
+        <td><%= student.email %></td>
+        <td><%= student.departmentName %></td>
+        <td><%= student.cgpa %></td>
+        <td><a href="/company/students/cv/<%= student.userId %>">Download</a></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<%- include("../partials/footer") %>
